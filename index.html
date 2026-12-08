@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a3d">
+<meta name="description" content="Esay to Learn — AI teacher, English Urdu dictionary and translator.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Esay to Learn — Learn Anything, in Easy English & Urdu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');
+:root{--navy:#101a3d;--navy2:#192653;--blue:#4263eb;--purple:#8055df;--ink:#202747;--muted:#78819c;--line:#e7eaf3;--bg:#f4f6fc;--white:#fff;--shadow:0 18px 50px rgba(25,35,83,.10);--grad:linear-gradient(115deg,#4263eb,#8754df)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,#4b67e9 0,transparent 35%),radial-gradient(circle at 85% 85%,#8a56df 0,transparent 32%),#101a3d}
+.login-card{width:min(440px,100%);background:white;border-radius:28px;padding:38px;box-shadow:0 30px 90px #080e2a66}.brand-mark{width:58px;height:58px;border-radius:18px;background:var(--grad);display:grid;place-items:center;color:white;font-size:25px;font-weight:800;box-shadow:0 10px 25px #5a5cdb55}.login-card h1{font-size:27px;margin:20px 0 7px;color:var(--navy)}.tagline{color:var(--muted);margin:0 0 28px;font-size:14px}.field-label{font-size:13px;font-weight:700;display:block;margin:0 0 9px}.text-field{width:100%;border:1px solid var(--line);border-radius:13px;padding:15px 16px;outline:none;background:#fbfcff;color:var(--ink);transition:.2s}.text-field:focus,textarea:focus{border-color:#7589f4;box-shadow:0 0 0 4px #4263eb16}.primary-btn{background:var(--grad);color:white;border-radius:13px;padding:14px 20px;font-weight:700;box-shadow:0 9px 20px #5962dc35;transition:.2s}.primary-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}.login-card .primary-btn{width:100%;margin-top:16px}.small-note{font-size:11px;color:var(--muted);text-align:center;margin-top:22px}
+.app{min-height:100vh}.topbar{height:76px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1180px)/2));gap:15px}.brand{display:flex;align-items:center;gap:12px}.brand .brand-mark{width:42px;height:42px;border-radius:13px;font-size:18px;box-shadow:none}.brand-name{font-weight:800;font-size:17px;letter-spacing:-.4px}.brand-sub{font-size:10px;color:#b6c1e8;margin-top:3px}.user-area{display:flex;align-items:center;gap:14px;font-size:13px}.user-pill{display:flex;align-items:center;gap:8px;color:#e6eaff}.avatar{width:30px;height:30px;border-radius:50%;background:#ffffff20;display:grid;place-items:center;font-weight:700}.logout{color:#d9ddf4;background:#ffffff12;padding:9px 12px;border-radius:10px;font-size:12px}
+.main{max-width:1180px;margin:0 auto;padding:35px 22px 55px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:25px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple);font-weight:800}.hero h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1.3px;margin:8px 0}.hero p{color:var(--muted);margin:0;font-size:14px}.status{background:#e9f8f2;color:#16845c;padding:9px 12px;border-radius:30px;font-size:11px;font-weight:700;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}.panel{background:white;border:1px solid #edf0f7;border-radius:22px;box-shadow:var(--shadow)}.translator{padding:24px}.language-row{display:grid;grid-template-columns:1fr 54px 1fr;gap:12px;align-items:center;margin-bottom:18px}.lang-box{border:1px solid var(--line);background:#fafbff;border-radius:13px;padding:13px 15px}.lang-box small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.lang-box strong{font-size:14px}.swap-btn{height:48px;width:48px;border-radius:15px;background:#f0edff;color:var(--purple);font-size:26px;font-weight:700;transition:.25s}.swap-btn:hover{transform:rotate(180deg);background:#e7e0ff}
+.input-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px}.input-head label{font-size:13px;font-weight:700}.char-count{font-size:11px;color:var(--muted)}textarea{width:100%;min-height:165px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:17px;outline:none;color:var(--ink);line-height:1.65;background:#fcfcff}.urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1!important}.input-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;flex-wrap:wrap}.quiet-actions{display:flex;gap:8px}.soft-btn{background:#f3f5fb;color:#58617e;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:600}.soft-btn:hover{background:#e9edfa}.translate-btn{min-width:155px}.examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:19px}.examples span{font-size:11px;color:var(--muted);font-weight:600}.example-chip{background:#f2f1ff;color:#6550bd;padding:7px 10px;border-radius:20px;font-size:11px}
+.result{margin-top:22px;border:1px solid #e9e7fb;border-radius:17px;overflow:hidden;animation:rise .3s ease}.result-top{background:linear-gradient(110deg,#f5f4ff,#f5f8ff);padding:13px 17px;display:flex;justify-content:space-between;align-items:center}.result-top strong{font-size:12px;color:#5547a5}.result-actions{display:flex;gap:7px}.icon-btn{width:32px;height:32px;border-radius:9px;background:white;color:#596184;border:1px solid #e8e9f2;font-size:15px}.result-text{padding:20px;font-size:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;min-height:72px}.result-text.urdu{font-size:21px;line-height:2.2}
+.dictionary-card{margin-top:15px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.dict-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.dict-heading h3{margin:0;font-size:18px}.pronounce{color:#6d58ce;background:#f0edff;padding:8px 11px;border-radius:10px;font-size:12px}.dict-meaning{font-family:'Noto Nastaliq Urdu',serif;font-size:20px;line-height:2;margin:12px 0}.dict-meta{font-size:12px;color:var(--muted);line-height:1.7}.dict-example{background:white;border-left:3px solid #8c72ed;padding:10px 12px;margin-top:12px;border-radius:7px;font-size:13px;line-height:1.6}
+.sidebar{display:grid;gap:17px}.side-panel{padding:19px}.side-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.side-title h3{margin:0;font-size:14px}.text-link{background:none;color:#7257d0;font-size:11px;font-weight:700}.empty{font-size:12px;color:#929ab0;text-align:center;padding:20px 8px}.history-list,.fav-list{display:grid;gap:8px;max-height:270px;overflow:auto}.history-item,.fav-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:#f8f9fd;border-radius:10px}.history-main{min-width:0;cursor:pointer;flex:1}.history-main strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-main small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.mini-icon{background:white;color:#78819c;border:1px solid var(--line);border-radius:8px;width:29px;height:29px}.tip{padding:17px;background:linear-gradient(130deg,#18234f,#34326f);color:white;border-radius:17px}.tip strong{font-size:13px}.tip p{font-size:11px;color:#c8cbed;line-height:1.6;margin:8px 0 0}
+.loading{display:inline-flex;align-items:center;gap:9px;color:#6656bd;font-size:12px}.spinner{width:16px;height:16px;border:2px solid #ded9ff;border-top-color:#7355dc;border-radius:50%;animation:spin .7s linear infinite}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#18234a;color:white;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);transition:.25s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.footer{text-align:center;color:#9299ad;font-size:11px;margin-top:32px}
+
+.learning-card{margin-top:16px;border:1px solid #e7e9f4;border-radius:17px;overflow:hidden;background:#fff}
+.learning-head{padding:17px 18px;background:linear-gradient(110deg,#f5f3ff,#f2f6ff);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.learning-head h3{margin:0;font-size:17px;color:#202747}.learning-kicker{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#7959d5;font-weight:800;margin-bottom:5px}
+.learning-tabs{display:flex;gap:8px;padding:13px 16px 0;flex-wrap:wrap}.learning-tab{border:1px solid #e5e7f1;background:#f7f8fc;color:#68708b;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700}.learning-tab.active{background:var(--grad);color:white;border-color:transparent}
+.learning-body{padding:16px 18px 19px;font-size:14px;line-height:1.75;white-space:pre-wrap}.learning-body.urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:18px;line-height:2.15}
+.sense-list{display:grid;gap:11px;padding:15px}.sense{border:1px solid #eceef5;border-radius:13px;padding:13px;background:#fcfcff}.sense-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}.sense-top strong{font-size:12px;color:#7355c8}.sense-num{font-size:10px;color:#8a91a8;background:#f0effa;padding:5px 8px;border-radius:20px}.sense-en{font-size:13px;line-height:1.6}.sense-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:17px;line-height:2;margin-top:8px;padding-top:7px;border-top:1px dashed #e7e8f0;direction:rtl}.sense-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.sense-actions button{font-size:11px;padding:7px 10px;border-radius:8px;background:#f0edff;color:#6550bd;font-weight:700}.sense-actions button:disabled{opacity:.5;cursor:wait}.learn-loading{font-size:12px;color:#7761c9;padding:12px 16px}
+
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.tip{grid-column:1/-1}}
+@media(max-width:560px){.topbar{height:67px;padding:0 15px}.brand-name{font-size:15px}.brand-sub{font-size:9px}.user-area{gap:8px}.user-pill{font-size:11px}.logout{padding:8px;font-size:11px}.main{padding:25px 14px 38px}.hero{align-items:flex-start;flex-direction:column}.translator{padding:16px;border-radius:18px}.language-row{grid-template-columns:1fr 43px 1fr;gap:7px}.lang-box{padding:11px 9px}.lang-box strong{font-size:12px}.swap-btn{width:42px;height:44px}.translate-btn{flex:1}.input-actions{align-items:stretch}.quiet-actions{flex:1}.soft-btn{flex:1}.sidebar{grid-template-columns:1fr}.tip{grid-column:auto}.login-card{padding:28px 23px}.status{font-size:10px}}
+
+.mode-switch{display:flex;gap:9px;margin:0 0 20px;padding:6px;background:#f3f4fb;border-radius:14px}
+.mode-btn{flex:1;padding:12px 10px;border-radius:10px;background:transparent;color:#66708d;font-weight:800;font-size:13px}
+.mode-btn.active{background:white;color:#694ed0;box-shadow:0 3px 12px #25305b12}
+.ai-settings{background:#f7f7ff;border:1px solid #e9e7fb;border-radius:15px;padding:14px;margin:0 0 18px}
+.ai-settings summary{font-size:13px;font-weight:800;color:#604db8;cursor:pointer}
+.ai-settings p{font-size:11px;color:#707994;line-height:1.6;margin:9px 0}
+.ai-key-row{display:flex;gap:8px;flex-wrap:wrap}
+.ai-key-row input{flex:1;min-width:170px;border:1px solid #dfe2f0;border-radius:10px;padding:11px;background:white}
+.ai-answer{margin-top:18px;border:1px solid #e7e9f4;border-radius:18px;overflow:hidden;background:white}
+.ai-answer-head{padding:17px;background:linear-gradient(110deg,#f4f2ff,#eef3ff)}
+.ai-answer-head strong{display:block;color:#6d50c9;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.ai-answer-head h3{margin:7px 0 0;font-size:19px}
+.ai-answer-body{padding:18px;line-height:1.8;font-size:14px;white-space:pre-wrap}
+.ai-answer-body.urdu{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:18px;line-height:2.2}
+.ai-answer-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
+.pwa-install{background:#ffffff20;color:white;border:1px solid #ffffff40;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700}
+.ai-status{font-size:11px;color:#7a8198;margin-top:8px}
+@media(max-width:600px){.mode-btn{font-size:12px;padding:11px 5px}.ai-key-row{display:grid}.ai-key-row input{width:100%}}
+
+
+.auth-card h1{margin-top:12px}.auth-tabs{display:flex;gap:8px;padding:5px;background:#f1f3fb;border-radius:13px;margin:22px 0}
+.auth-tab{flex:1;padding:12px;border-radius:10px;background:transparent;color:#78819c;font-weight:800}
+.auth-tab.active{background:white;color:#654ed0;box-shadow:0 3px 12px #26305b12}
+.auth-label{margin-top:15px}.auth-note{font-size:10px;color:#9299ad;text-align:center;margin-top:12px;line-height:1.5}
+.profile-trigger{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#5268ed,#8a53dd);color:white;font-size:23px;border:2px solid #ffffff70}
+.profile-overlay{position:fixed;inset:0;background:#08102a99;z-index:1000;display:grid;place-items:center;padding:16px}
+.profile-modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:white;border-radius:24px;padding:22px;box-shadow:0 25px 90px #0005}
+.profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.profile-head h2{margin:0;color:#172348;font-size:21px}.close-modal{width:36px;height:36px;border-radius:11px;background:#f1f2f8;font-size:20px}
+.profile-avatar{width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,#5268ed,#8a53dd);display:grid;place-items:center;font-size:34px;color:white;margin-bottom:12px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.profile-action{padding:14px;border:1px solid #e8eaf3;background:#fafbff;border-radius:14px;text-align:left;color:#283252;font-weight:700}
+.profile-action small{display:block;color:#858da5;font-weight:500;margin-top:5px}
+.profile-section{padding:15px 0;border-top:1px solid #edf0f6}.profile-section h3{font-size:14px;margin:0 0 10px}
+.profile-section input,.profile-section select{width:100%;padding:12px;border:1px solid #e1e5f0;border-radius:11px;margin:5px 0 10px}
+.avatar-options{display:flex;gap:8px;flex-wrap:wrap}.avatar-option{width:42px;height:42px;border-radius:13px;background:#f0f1fa;font-size:22px}
+.admin-badge{display:inline-block;background:#f0eaff;color:#6843c5;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{padding:10px 7px;border-bottom:1px solid #eceef5;text-align:left;overflow-wrap:anywhere}
+.install-overlay{position:fixed;inset:0;background:#07102ab8;z-index:1200;display:grid;place-items:center;padding:20px}
+.install-card{width:min(360px,100%);padding:25px;border-radius:24px;background:white;text-align:center;box-shadow:0 25px 90px #0006}
+.install-icon{width:64px;height:64px;margin:0 auto 14px;border-radius:19px;background:linear-gradient(135deg,#4263eb,#8754df);display:grid;place-items:center;color:white;font-size:30px;font-weight:900}
+.install-card h3{margin:5px 0 8px;color:#172348}.install-card p{font-size:13px;line-height:1.6;color:#778099}
+.install-actions{display:flex;gap:9px;margin-top:16px}.install-actions button{flex:1;padding:12px;border-radius:11px;font-weight:800}
+.secondary-btn{background:#f0f1f7;color:#5e6680}
+body.dark{--bg:#101426;--ink:#edf0ff;--white:#1c2340;--line:#303957;color:var(--ink)}
+body.dark .panel,body.dark .profile-modal{background:#1c2340;border-color:#303957;color:#edf0ff}
+body.dark .profile-action,body.dark .profile-section input,body.dark .profile-section select{background:#252d4c;color:#f3f4ff;border-color:#3b4569}
+body.dark .hero p,body.dark .profile-section{color:#aab2cf}
+@media(max-width:560px){.profile-grid{grid-template-columns:1fr 1fr}.profile-modal{padding:17px}.user-pill{display:none}}
+
+</style>
+</head>
+<body>
+<section class="login-screen" id="loginScreen">
+  <div class="login-card auth-card">
+    <div class="brand-mark">E</div>
+    <div class="eyebrow" style="margin-top:20px">WELCOME TO YOUR LEARNING SPACE</div>
+    <h1>Esay to Learn</h1>
+    <p class="tagline">Learn Anything. Understand Everything.</p>
+    <div class="auth-tabs"><button class="auth-tab active" id="showLogin">Login</button><button class="auth-tab" id="showSignup">Create account</button></div>
+    <div id="loginForm">
+      <label class="field-label" for="loginUsername">Username</label><input class="text-field" id="loginUsername" maxlength="40" autocomplete="username" placeholder="Enter your username">
+      <label class="field-label auth-label" for="loginPassword">Password</label><input class="text-field" id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+      <button class="primary-btn" id="loginBtn">Login to Esay to Learn →</button>
+    </div>
+    <div id="signupForm" class="hidden">
+      <label class="field-label" for="signupName">Full name</label><input class="text-field" id="signupName" maxlength="50" autocomplete="name" placeholder="Your name">
+      <label class="field-label auth-label" for="signupUsername">Create username</label><input class="text-field" id="signupUsername" maxlength="24" autocomplete="username" placeholder="Choose a username">
+      <label class="field-label auth-label" for="signupPassword">Create password</label><input class="text-field" id="signupPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+      <button class="primary-btn" id="signupBtn">Create my account →</button>
+    </div>
+    <div class="small-note">AI Teacher · English ↔ Urdu · Dictionary · Translator</div>
+    <div class="auth-note">Accounts on this standalone version are saved in this browser only.</div>
+  </div>
+</section>
+
+<div class="app hidden" id="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">E</div><div><div class="brand-name">Esay to Learn</div><div class="brand-sub">Words and Sentences, Understood.</div></div></div>
+  <div class="user-area"><div class="user-pill"><span class="avatar" id="avatar">U</span><span id="welcomeName">Welcome</span></div><button class="profile-trigger" id="profileBtn" aria-label="Open profile">☻</button></div>
+</header>
+<main class="main">
+  <div class="hero"><div><div class="eyebrow">Your language companion</div><h1>Understand every word.</h1><p>Translate words, sentences and long paragraphs between English and Urdu.</p></div><div class="status">● Ready to translate</div></div>
+  <div class="workspace">
+    <section class="panel translator">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="aiModeBtn">✦ AI Teacher</button>
+        <button class="mode-btn" id="translateModeBtn">⇄ Translator</button>
+      </div>
+      <details class="ai-settings" id="aiSettings" open>
+        <summary>⚙ Connect AI Teacher (one-time setup)</summary>
+        <p>To answer open-ended questions from any subject, add your Google Gemini API key. The app will not invent answers if no key is connected. Your key is saved only in this browser.</p>
+        <div class="ai-key-row"><input id="aiKeyInput" type="password" placeholder="Paste your Gemini API key"><button class="soft-btn" id="saveAiKeyBtn">Save key</button><button class="soft-btn" id="clearAiKeyBtn">Remove</button></div>
+        <div class="ai-status" id="aiKeyStatus">AI key not connected.</div>
+      </details>
+      <div class="language-row" id="languageRow">
+        <div class="lang-box"><small>From</small><strong id="fromLabel">English</strong></div>
+        <button class="swap-btn" id="swapBtn" title="Swap languages" aria-label="Swap languages">⇄</button>
+        <div class="lang-box"><small>To</small><strong id="toLabel">Urdu</strong></div>
+      </div>
+      <div class="input-head"><label for="sourceText" id="inputLabel">Ask any question</label><span class="char-count" id="charCount">0 characters</span></div>
+      <textarea id="sourceText" placeholder="Ask anything: What is WBC? Explain photosynthesis. Solve 25 × 12..."></textarea>
+      <div class="input-actions">
+        <div class="quiet-actions"><button class="soft-btn" id="clearBtn">✕ Clear</button><button class="soft-btn" id="listenInputBtn">◖ Listen</button></div>
+        <button class="primary-btn translate-btn" id="translateBtn">Ask AI Teacher →</button>
+      </div>
+      <div class="examples" id="examplesRow"><span>Try:</span><button class="example-chip" data-example="What is the function of white blood cells?">Biology</button><button class="example-chip" data-example="Explain photosynthesis in easy English and Urdu.">Science</button><button class="example-chip" data-example="What is a noun? Give examples.">English</button><button class="example-chip" data-example="Solve 25 × 12 and explain the steps.">Math</button></div>
+      <div id="resultArea"></div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel side-panel"><div class="side-title"><h3>Recent searches</h3><button class="text-link" id="clearHistoryBtn">Clear all</button></div><div class="history-list" id="historyList"><div class="empty">Your recent searches will appear here.</div></div></section>
+      <section class="panel side-panel"><div class="side-title"><h3>♥ Favourite words</h3></div><div class="fav-list" id="favList"><div class="empty">Save words you want to remember.</div></div></section>
+      <div class="tip"><strong>✦ Quick learning tip</strong><p>Ask “What is the function of blood?” to learn the topic in simple English and Urdu.</p></div>
+    </aside>
+  </div>
+  <div class="footer">Made with care · Created by <strong>BK Bilal</strong> · Battagram, Pakistan</div>
+</main>
+</div>
+<div class="profile-overlay hidden" id="profileOverlay">
+ <div class="profile-modal">
+  <div class="profile-head"><h2>My Profile & Settings</h2><button class="close-modal" id="closeProfile">×</button></div>
+  <div class="profile-avatar" id="profileAvatar">👤</div>
+  <h3 id="profileDisplayName" style="margin:0 0 4px">Learner</h3><div id="profileUsername" style="color:#8189a2;font-size:12px"></div>
+  <div class="profile-grid">
+   <button class="profile-action" id="aboutBtn">✦ About Developer<small>Meet the creator</small></button>
+   <button class="profile-action" id="themeBtn">☾ Change Theme<small>Light / dark mode</small></button>
+   <button class="profile-action" id="passwordBtn">⌑ Change Password<small>Update your password</small></button>
+   <button class="profile-action" id="avatarBtn">☺ Change Avatar<small>Choose your profile icon</small></button>
+  </div>
+  <div class="profile-section hidden" id="passwordSection"><h3>Change password</h3><input id="oldPassword" type="password" placeholder="Current password"><input id="newPassword" type="password" placeholder="New password (6+ characters)"><button class="primary-btn" id="savePassword">Save new password</button></div>
+  <div class="profile-section hidden" id="avatarSection"><h3>Choose an avatar</h3><div class="avatar-options" id="avatarOptions"><button class="avatar-option">👨‍🎓</button><button class="avatar-option">👩‍🎓</button><button class="avatar-option">🧑‍💻</button><button class="avatar-option">📚</button><button class="avatar-option">🌟</button><button class="avatar-option">🦉</button><button class="avatar-option">😊</button></div></div>
+  <div class="profile-section hidden" id="aboutSection"><h3>About the Developer</h3><p style="font-size:13px;line-height:1.8;color:#66708a">Esay to Learn is created by <b>BK Bilal</b> from Battagram, Pakistan. He built this platform to make learning easier and more accessible for students. His goal is to help learners understand words, concepts and questions through simple English and clear Urdu explanations.</p><p style="font-size:13px"><b>WhatsApp:</b> <a href="https://wa.me/923202108501" target="_blank" rel="noopener">0320 2108501</a></p></div>
+  <div class="profile-section hidden" id="adminSection"><h3>Admin Dashboard <span class="admin-badge">ADMIN</span></h3><div id="adminStats"></div><div style="overflow:auto;margin-top:12px"><table class="admin-table"><thead><tr><th>Name</th><th>Username</th><th>Joined</th></tr></thead><tbody id="adminUsers"></tbody></table></div></div>
+  <button class="primary-btn" style="width:100%;margin-top:12px;background:linear-gradient(110deg,#d94d68,#a52b4e)" id="logoutBtn">Log out</button>
+ </div>
+</div>
+<div class="install-overlay hidden" id="installOverlay"><div class="install-card"><div class="install-icon">E</div><h3>Install Esay to Learn</h3><p>Add the app to your home screen for a clean, app-like learning experience.</p><div class="install-actions"><button class="secondary-btn" id="dismissInstall">Not now</button><button class="primary-btn" id="confirmInstall">Install app</button></div></div></div>
+
+<script data-cfasync="false" src="https://bauval.org/14/e5a5d809ba7037dd3bf4c539f564d013"></script>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const KEYS={name:'esay_name',history:'esay_history',favs:'esay_favourites'};
+let direction='en-ur',lastTranslation='',lastSource='',busy=false,toastTimer,appMode='ai';
+let installPrompt=null;
+
+const getStore=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const setStore=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+const USERS_KEY='esay_users_v2',SESSION_KEY='esay_session_v2',PROFILE_KEY='esay_profile_v2';
+let currentUser=null;
+function users(){try{return JSON.parse(localStorage.getItem(USERS_KEY)||'[]')}catch{return []}}
+function saveUsers(list){localStorage.setItem(USERS_KEY,JSON.stringify(list))}
+function profile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{return {}}}
+function saveProfile(v){localStorage.setItem(PROFILE_KEY,JSON.stringify(v))}
+function switchAuth(mode){const login=mode==='login';$('loginForm').classList.toggle('hidden',!login);$('signupForm').classList.toggle('hidden',login);$('showLogin').classList.toggle('active',login);$('showSignup').classList.toggle('active',!login)}
+$('showLogin').addEventListener('click',()=>switchAuth('login'));$('showSignup').addEventListener('click',()=>switchAuth('signup'));
+function showApp(user){currentUser=user;$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('welcomeName').textContent='Welcome, '+(user.name||user.username);const pr=profile();$('avatar').textContent=pr.avatar||'👤';renderLists()}
+function signup(){
+ const name=$('signupName').value.trim(),username=$('signupUsername').value.trim().toLowerCase(),password=$('signupPassword').value;
+ if(!name||!username||password.length<6){toast('Enter your name, username and a password of at least 6 characters.');return}
+ if(!/^[a-z0-9_.-]{3,24}$/.test(username)){toast('Username must be 3–24 characters: letters, numbers, . _ -');return}
+ const list=users();if(list.some(u=>u.username===username)){toast('This username is already registered.');return}
+ const user={name,username,password,joined:new Date().toISOString(),role:'user'};
+ list.push(user);saveUsers(list);localStorage.setItem(SESSION_KEY,username);showApp(user);toast('Account created successfully.');
+}
+function login(){
+ const username=$('loginUsername').value.trim().toLowerCase(),password=$('loginPassword').value;
+ if(username==='bkadmin'&&password==='112233'){const admin={name:'BK Bilal (Admin)',username:'bkadmin',role:'admin'};localStorage.setItem(SESSION_KEY,'bkadmin');showApp(admin);return}
+ const user=users().find(u=>u.username===username&&u.password===password);
+ if(!user){toast('Incorrect username or password.');return}
+ localStorage.setItem(SESSION_KEY,username);showApp(user);
+}
+$('loginBtn').addEventListener('click',login);$('signupBtn').addEventListener('click',signup);
+['loginPassword','loginUsername'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
+['signupPassword','signupUsername','signupName'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')signup()}));
+function logout(){localStorage.removeItem(SESSION_KEY);currentUser=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginPassword').value='';$('resultArea').innerHTML='';$('sourceText').value='';$('profileOverlay').classList.add('hidden')}
+$('logoutBtn').addEventListener('click',logout);
+function openProfile(){
+ if(!currentUser)return;const pr=profile();$('profileDisplayName').textContent=currentUser.name||currentUser.username;$('profileUsername').textContent='@'+currentUser.username;$('profileAvatar').textContent=pr.avatar||'👤';
+ ['passwordSection','avatarSection','aboutSection','adminSection'].forEach(id=>$(id).classList.add('hidden'));
+ if(currentUser.role==='admin'){
+   const list=users();$('adminStats').innerHTML='<div class="profile-grid"><div class="profile-action"><b style="font-size:23px">'+list.length+'</b><small>Registered users on this browser</small></div><div class="profile-action"><b style="font-size:23px">1</b><small>Admin account</small></div></div>';
+   $('adminUsers').innerHTML=list.map(u=>'<tr><td>'+escapeHtml(u.name)+'</td><td>'+escapeHtml(u.username)+'</td><td>'+new Date(u.joined).toLocaleDateString()+'</td></tr>').join('')||'<tr><td colspan="3">No registered users on this browser yet.</td></tr>';
+   $('adminSection').classList.remove('hidden');
+ }
+ $('profileOverlay').classList.remove('hidden');
+}
+$('profileBtn').addEventListener('click',openProfile);$('closeProfile').addEventListener('click',()=>$('profileOverlay').classList.add('hidden'));
+$('profileOverlay').addEventListener('click',e=>{if(e.target===$('profileOverlay'))$('profileOverlay').classList.add('hidden')});
+$('aboutBtn').addEventListener('click',()=>$('aboutSection').classList.toggle('hidden'));
+$('passwordBtn').addEventListener('click',()=>$('passwordSection').classList.toggle('hidden'));
+$('avatarBtn').addEventListener('click',()=>$('avatarSection').classList.toggle('hidden'));
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('esay_theme',document.body.classList.contains('dark')?'dark':'light')});
+$('avatarOptions').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const pr=profile();pr.avatar=btn.textContent;saveProfile(pr);$('avatar').textContent=pr.avatar;$('profileAvatar').textContent=pr.avatar;toast('Profile avatar updated.')}));
+$('savePassword').addEventListener('click',()=>{
+ if(!currentUser||currentUser.role==='admin'){toast('Admin password is set in the site configuration.');return}
+ const old=$('oldPassword').value,nw=$('newPassword').value;if(old!==currentUser.password){toast('Current password is incorrect.');return}
+ if(nw.length<6){toast('New password must be at least 6 characters.');return}
+ const list=users(),i=list.findIndex(u=>u.username===currentUser.username);list[i].password=nw;saveUsers(list);currentUser=list[i];$('oldPassword').value='';$('newPassword').value='';toast('Password changed successfully.')
+});
+function updateDirection(){const en=direction==='en-ur';$('fromLabel').textContent=en?'English':'Urdu';$('toLabel').textContent=en?'Urdu':'English';$('inputLabel').textContent=en?'Enter English text':'اردو متن درج کریں';$('sourceText').placeholder=en?'Type one English word for Urdu meanings, or ask a complete question...':'اردو لفظ، جملہ یا پیراگراف یہاں لکھیں...';$('sourceText').classList.toggle('urdu',!en);$('sourceText').dir=en?'ltr':'rtl';$('charCount').textContent=$('sourceText').value.length+' characters'}
+$('swapBtn').addEventListener('click',()=>{direction=direction==='en-ur'?'ur-en':'en-ur';updateDirection();$('resultArea').innerHTML='';toast(direction==='en-ur'?'English → Urdu selected':'Urdu → English selected')});
+$('sourceText').addEventListener('input',()=>{$('charCount').textContent=$('sourceText').value.length+' characters'});
+$('clearBtn').addEventListener('click',()=>{$('sourceText').value='';$('resultArea').innerHTML='';updateDirection();$('sourceText').focus()});
+document.querySelectorAll('[data-example]').forEach(btn=>btn.addEventListener('click',()=>{$('sourceText').value=btn.dataset.example;updateDirection();$('sourceText').focus()}));
+$('translateBtn').addEventListener('click',translate);$('sourceText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){translate()}});
+$('listenInputBtn').addEventListener('click',()=>speak($('sourceText').value,direction.startsWith('en')?'en-US':'ur-PK'));
+function speak(text,lang){if(!text){toast('There is no text to play.');return}if(!('speechSynthesis'in window)){toast('Text-to-speech is not supported by this browser.');return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=lang;utterance.rate=.88;speechSynthesis.speak(utterance)}
+async function translateText(text,from,to){
+  // MyMemory's free endpoint; chunk long text at sentence/word boundaries.
+  const max=450, chunks=[];let remaining=text.trim();
+  while(remaining.length>max){let cut=Math.max(remaining.lastIndexOf('. ',max),remaining.lastIndexOf('! ',max),remaining.lastIndexOf('? ',max),remaining.lastIndexOf('\n',max),remaining.lastIndexOf(' ',max));if(cut<Math.floor(max*.55))cut=max;else if(remaining[cut]===' ')cut++;chunks.push(remaining.slice(0,cut));remaining=remaining.slice(cut).trimStart()}
+  if(remaining)chunks.push(remaining);
+  const translated=[];
+  for(const chunk of chunks){
+    const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair='+from+'|'+to;
+    const response=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('Translation service is temporarily unavailable (HTTP '+response.status+').');
+    const data=await response.json();
+    if(data.responseStatus!==200||!data.responseData?.translatedText)throw new Error(data.responseDetails||'The translation service could not translate this text.');
+    const result=data.responseData.translatedText;
+    if(/MYMEMORY WARNING|QUERY LENGTH LIMIT|PLEASE SELECT/i.test(result))throw new Error(result);
+    translated.push(result);
+  }
+  return translated.join(' ');
+}
+async function getDictionary(word){
+  const res=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word));
+  if(!res.ok)return null;const data=await res.json(),entry=data[0];if(!entry)return null;
+  const phonetic=entry.phonetic||entry.phonetics?.find(p=>p.text)?.text||'Not available';
+  const audio=entry.phonetics?.find(p=>p.audio)?.audio||'',senses=[];
+  for(const m of entry.meanings||[]){for(const d of m.definitions||[]){
+    if(d.definition&&!senses.some(x=>x.definition===d.definition))senses.push({part:m.partOfSpeech,definition:d.definition,example:d.example||''});
+    if(senses.length>=4)break;
+  }if(senses.length>=4)break}
+  return {phonetic,audio,senses};
+}
+async function getConceptSummary(topic){
+  const clean=topic.trim().replace(/^(?:the\s+)?(?:function|functions|role|roles|importance|uses|use|benefits)\s+of\s+/i,'').replace(/[?.!]+$/,'').trim();
+  const key=clean.toLowerCase();
+  // A short, student-friendly lesson for a common classroom question.
+  if(key==='blood'){
+    return {title:'Functions of Blood',extract:'Blood is a liquid that flows around the body. It has four important jobs:\n\n1. Transport: Blood carries oxygen from the lungs and nutrients from digested food to body cells.\n\n2. Waste removal: Blood carries carbon dioxide and other waste products away from cells so the body can remove them.\n\n3. Protection: White blood cells help fight germs and platelets help stop bleeding by forming clots.\n\n4. Temperature control: Blood helps spread heat around the body and keeps body temperature steady.\n\nIn simple words: Blood delivers useful things, takes waste away, fights infection and helps control body temperature.',kind:'lesson'};
+  }
+  const searchUrl='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(clean)+'&format=json&origin=*&srlimit=1';
+  const searchResponse=await fetch(searchUrl);
+  if(!searchResponse.ok)throw new Error('Could not search for this topic. Please check your internet connection.');
+  const searchData=await searchResponse.json(),page=searchData.query?.search?.[0];
+  if(!page)throw new Error('No suitable topic explanation was found. Try a shorter topic name.');
+  const summaryUrl='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(page.title.replace(/\s+/g,'_'));
+  const response=await fetch(summaryUrl,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('A topic explanation was not available. Try a shorter topic name.');
+  const data=await response.json();if(!data.extract)throw new Error('A topic explanation was not available.');
+  return {title:data.title||clean,extract:data.extract,kind:'overview'};
+}
+
+function setMode(mode){
+  appMode=mode;const ai=mode==='ai';
+  $('aiModeBtn').classList.toggle('active',ai);$('translateModeBtn').classList.toggle('active',!ai);
+  $('aiSettings').classList.toggle('hidden',!ai);$('languageRow').classList.toggle('hidden',ai);
+  $('inputLabel').textContent=ai?'Ask any question':(direction==='en-ur'?'Enter English text':'اردو متن درج کریں');
+  $('sourceText').placeholder=ai?'Ask anything: What is WBC? Explain photosynthesis. Solve 25 × 12...':(direction==='en-ur'?'Type one English word for Urdu meanings, or ask a complete question...':'اردو لفظ، جملہ یا پیراگراف یہاں لکھیں...');
+  $('sourceText').classList.toggle('urdu',!ai&&direction==='ur-en');
+  $('sourceText').dir=(!ai&&direction==='ur-en')?'rtl':'ltr';
+  $('translateBtn').textContent=ai?'Ask AI Teacher →':'Translate →';
+  $('examplesRow').innerHTML=ai?'<span>Try:</span><button class="example-chip" data-example="What is the function of white blood cells?">Biology</button><button class="example-chip" data-example="Explain photosynthesis in easy English and Urdu.">Science</button><button class="example-chip" data-example="What is a noun? Give examples.">English</button><button class="example-chip" data-example="Solve 25 × 12 and explain the steps.">Math</button>':'<span>Try:</span><button class="example-chip" data-example="Good morning. How are you?">Greeting</button><button class="example-chip" data-example="Education is the key to success.">Sentence</button><button class="example-chip" data-example="Beautiful">Word</button>';
+  document.querySelectorAll('.example-chip').forEach(btn=>btn.addEventListener('click',()=>{$('sourceText').value=btn.dataset.example;$('charCount').textContent=$('sourceText').value.length+' characters'}));
+}
+function getAiKey(){return localStorage.getItem('esay_gemini_key')||''}
+function updateAiKeyStatus(){$('aiKeyStatus').textContent=getAiKey()?'✓ AI key saved in this browser. Ready for questions.':'AI key not connected. Add a Gemini API key to use AI Teacher.'}
+$('aiModeBtn').addEventListener('click',()=>setMode('ai'));
+$('translateModeBtn').addEventListener('click',()=>setMode('translate'));
+$('saveAiKeyBtn').addEventListener('click',()=>{const k=$('aiKeyInput').value.trim();if(!k){toast('Paste your Gemini API key first.');return}localStorage.setItem('esay_gemini_key',k);$('aiKeyInput').value='';updateAiKeyStatus();toast('AI key saved on this device.')});
+$('clearAiKeyBtn').addEventListener('click',()=>{localStorage.removeItem('esay_gemini_key');$('aiKeyInput').value='';updateAiKeyStatus();toast('AI key removed.')});
+async function askAiTeacher(question){
+  const key=getAiKey();if(!key)throw new Error('AI Teacher is not connected. Open “Connect AI Teacher” and add a Google Gemini API key first.');
+  const prompt=`You are a patient, accurate teacher helping a student whose English is weak. Answer the student's exact question. Handle any reasonable subject or task: science, biology, chemistry, physics, maths, computer, English grammar, general knowledge, daily life, writing, and other educational questions. Do not assume every question is a dictionary lookup. If it is a calculation, solve it step by step and verify the result. If the question is ambiguous, state the likely interpretation briefly. Never invent facts; mention uncertainty when needed. Use simple, correct English and clear Urdu. Structure your answer with these headings:
+1. Direct Answer (short answer to the exact question)
+2. English Definition (when relevant; otherwise omit)
+3. Urdu Meaning (key terms, when relevant)
+4. Easy English Explanation (teach the concept in simple words)
+5. آسان اردو میں وضاحت (explain the same idea naturally in easy Urdu, not just word-for-word translation)
+6. Example (give a real-life or subject example)
+7. Important Points (short bullets, only if useful)
+For simple questions, keep the answer concise. For complex questions, explain step by step. Do not claim to be a doctor or replace professional advice for medical decisions. Student question: ${question}`;
+  const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.35,maxOutputTokens:1800}})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error?.message||'AI service error (HTTP '+response.status+'). Check the API key and try again.');
+  const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n').trim();
+  if(!answer)throw new Error('AI did not return an answer. Please try again.');
+  return answer;
+}
+function renderAiAnswer(answer,question){
+  const safe=escapeHtml(answer);
+  $('resultArea').innerHTML='<div class="ai-answer"><div class="ai-answer-head"><strong>✦ AI TEACHER ANSWER</strong><h3>'+escapeHtml(question)+'</h3></div><div class="ai-answer-body" id="aiAnswerText">'+safe+'</div><div class="ai-answer-actions"><button class="soft-btn" id="copyAiAnswer">▢ Copy answer</button><button class="soft-btn" id="listenAiAnswer">◖ Listen</button></div></div>';
+  $('copyAiAnswer').addEventListener('click',()=>copyText(answer));
+  $('listenAiAnswer').addEventListener('click',()=>speak(answer,'en-US'));
+  const history=getStore(KEYS.history,[]);history.unshift({source:question,result:answer,direction:'ai',time:Date.now()});setStore(KEYS.history,history.slice(0,12));renderLists();
+}
+async function runAiQuestion(){
+  const q=$('sourceText').value.trim();if(!q){toast('Write your question first.');$('sourceText').focus();return}
+  if(q.length>4000){toast('Please keep your question under 4,000 characters.');return}
+  busy=true;$('translateBtn').disabled=true;$('translateBtn').innerHTML='<span class="loading"><span class="spinner"></span> Thinking...</span>';
+  $('resultArea').innerHTML='<div class="ai-answer"><div class="ai-answer-head"><strong>✦ AI TEACHER</strong><h3>Understanding your question...</h3></div><div class="ai-answer-body">Preparing a clear answer in easy English and Urdu. Please wait.</div></div>';
+  try{const answer=await askAiTeacher(q);renderAiAnswer(answer,q)}
+  catch(e){$('resultArea').innerHTML='<div class="ai-answer"><div class="ai-answer-head"><strong>AI TEACHER NOT READY</strong><h3>Could not answer this question</h3></div><div class="ai-answer-body">'+escapeHtml(e.message)+'</div></div>'}
+  finally{busy=false;$('translateBtn').disabled=false;$('translateBtn').textContent='Ask AI Teacher →'}
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;setTimeout(()=>$('installOverlay').classList.remove('hidden'),1800)});
+$('dismissInstall').addEventListener('click',()=>$('installOverlay').classList.add('hidden'));
+$('confirmInstall').addEventListener('click',async()=>{if(!installPrompt){toast('Use browser menu → Add to Home screen.');$('installOverlay').classList.add('hidden');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installOverlay').classList.add('hidden')});
+window.addEventListener('appinstalled',()=>toast('Esay to Learn installed successfully!'));
+async function translate(){
+  if(appMode==='ai'){runAiQuestion();return}if(busy)return;const text=$('sourceText').value.trim();if(!text){toast('Please enter a word, sentence or paragraph.');$('sourceText').focus();return}
+  if(text.length>10000){toast('Please keep each translation under 10,000 characters.');return}
+  busy=true;$('translateBtn').disabled=true;$('translateBtn').innerHTML='<span class="loading"><span class="spinner"></span> Translating</span>';
+  $('resultArea').innerHTML='<div class="result"><div class="result-top"><strong>TRANSLATION</strong><span class="loading"><span class="spinner"></span> Please wait...</span></div><div class="result-text">Finding your translation...</div></div>';
+  try{
+    const [from,to]=direction==='en-ur'?['en','ur']:['ur','en'];
+    const translated=await translateText(text,from,to);lastTranslation=translated;lastSource=text;
+    const history=getStore(KEYS.history,[]);history.unshift({source:text,result:translated,direction,time:Date.now()});setStore(KEYS.history,history.slice(0,12));
+    const isWord=direction==='en-ur'&&/^[a-zA-Z][a-zA-Z'-]{0,39}$/.test(text);
+    const isQuestion=direction==='en-ur'&&/^(?:(?:what|why|how|when|where|who|which)\b|define\b|explain\b|describe\b|tell me\b|compare\b|differentiate\b|solve\b|calculate\b)/i.test(text);
+    // A complete question gets a teaching-style answer, not a dictionary lookup.
+    if(isQuestion){
+      const answer=await askAiTeacher(text);renderAiAnswer(answer,text);renderLists();return;
+    }
+    let dictionary=null;
+    if(isWord)dictionary=await getDictionary(text);
+    renderResult(translated,dictionary,null);renderLists();
+  }catch(error){$('resultArea').innerHTML='<div class="result"><div class="result-top"><strong>TRANSLATION NOT AVAILABLE</strong></div><div class="result-text" style="font-size:14px;color:#a04455">⚠ '+escapeHtml(error.message)+'<br><br>Please check your internet connection and try again. No made-up translation has been shown.</div></div>'}
+  finally{busy=false;$('translateBtn').disabled=false;$('translateBtn').textContent='Translate →'}
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderResult(result,dict,concept){
+  const isUrdu=direction==='en-ur',safe=escapeHtml(result),isWord=direction==='en-ur'&&/^[a-zA-Z][a-zA-Z'-]{0,39}$/.test(lastSource);
+  let out='<div class="result"><div class="result-top"><strong>YOUR TRANSLATION</strong><div class="result-actions"><button class="icon-btn" id="copyResult" title="Copy translation">▢</button><button class="icon-btn" id="speakResult" title="Listen">◖</button><button class="icon-btn" id="saveFav" title="Add to favourites">♥</button></div></div><div class="result-text '+(isUrdu?'urdu':'')+'" dir="'+(isUrdu?'rtl':'ltr')+'">'+safe+'</div></div>';
+  if(isWord&&dict)out+='<div id="dictionaryDetails"></div>';if(concept)out+='<div id="conceptDetails"></div>';
+  $('resultArea').innerHTML=out;
+  $('copyResult').addEventListener('click',()=>copyText(result));$('speakResult').addEventListener('click',()=>speak(result,isUrdu?'ur-PK':'en-US'));
+  $('saveFav').addEventListener('click',()=>{const favs=getStore(KEYS.favs,[]);if(favs.some(f=>f.source.toLowerCase()===lastSource.toLowerCase())){toast('Already in favourites.');return}favs.unshift({source:lastSource,result,direction});setStore(KEYS.favs,favs.slice(0,30));renderLists();toast('Added to favourites ♥')});
+  if(isWord&&dict)renderDictionary(dict,result);
+  else if(isWord)$('resultArea').insertAdjacentHTML('beforeend','<div class="dictionary-card"><div class="dict-meta">Dictionary definitions are not available for this word. The translation above is from the translation service.</div></div>');
+  if(concept)renderConcept(concept);
+}
+async function renderDictionary(dict,urduMeaning){
+  const senses=(dict.senses||[]).slice(0,4),area=$('dictionaryDetails');
+  area.innerHTML='<div class="learning-card"><div class="learning-head"><div><div class="learning-kicker">Word meanings</div><h3>'+escapeHtml(lastSource)+'</h3></div><button class="pronounce" id="pronounceWord">◖ '+escapeHtml(dict.phonetic)+'</button></div><div class="learning-body"><strong>Urdu meanings</strong><div class="urdu" dir="rtl">'+escapeHtml(urduMeaning)+'</div></div><div class="sense-list" id="wordSenseList">'+(senses.length?senses.map((s,i)=>'<div class="sense"><div class="sense-top"><strong>Meaning '+(i+1)+'</strong><span class="sense-num">'+escapeHtml(s.part)+'</span></div><div class="sense-ur urdu" dir="rtl" id="senseMeaning'+i+'">ترجمہ تیار ہو رہا ہے...</div><div class="sense-en" style="font-size:12px;color:#66708a">'+escapeHtml(s.definition)+'</div>'+(s.example?'<div class="dict-example"><strong>Example:</strong> '+escapeHtml(s.example)+'</div>':'')+'<div class="sense-actions"><button data-speak-def="'+i+'">◖ Listen</button></div></div>').join(''):'<div class="dict-meta">No dictionary meanings were found.</div>')+'</div><div class="learning-body urdu" dir="rtl" style="margin-top:12px">یہ لفظ مختلف جملوں میں مختلف معنی دے سکتا ہے۔ اوپر اس کے عام معنی اور استعمال دیکھیں۔</div></div>';
+  $('pronounceWord').addEventListener('click',()=>{if(dict.audio){const audio=new Audio(dict.audio);audio.play().catch(()=>speak(lastSource,'en-US'))}else speak(lastSource,'en-US')});
+  document.querySelectorAll('[data-speak-def]').forEach(btn=>btn.addEventListener('click',()=>speak(senses[+btn.dataset.speakDef].definition,'en-US')));
+  for(let i=0;i<senses.length;i++){
+    try{$('senseMeaning'+i).textContent=await translateText(senses[i].definition,'en','ur')}
+    catch(e){$('senseMeaning'+i).textContent='اس معنی کا اردو ترجمہ ابھی دستیاب نہیں۔'}
+  }
+}
+function renderConcept(concept){
+  const area=$('conceptDetails');
+  if(concept.error){area.innerHTML='<div class="learning-card"><div class="learning-head"><div><div class="learning-kicker">Understand the concept</div><h3>'+escapeHtml(concept.topic)+'</h3></div></div><div class="learning-body">'+escapeHtml(concept.error)+' You can still read the dictionary meanings above.</div></div>';return}
+  area.innerHTML='<div class="learning-card"><div class="learning-head"><div><div class="learning-kicker">Understand the topic step by step</div><h3>'+escapeHtml(concept.title)+'</h3></div></div><div class="learning-tabs"><button class="learning-tab active" id="englishDefinitionBtn">English explanation</button><button class="learning-tab" id="urduExplanationBtn">آسان اردو میں سمجھیں</button></div><div class="learning-body" id="conceptBody">'+escapeHtml(concept.extract)+'</div><div class="learn-loading hidden" id="conceptLoading"><span class="loading"><span class="spinner"></span> آسان اردو تیار ہو رہی ہے...</span></div><div class="learning-body" style="border-top:1px solid #eceef5;font-size:12px;color:#78819c">This section explains the idea in simple steps. The Urdu button translates the full explanation.</div></div>';
+  const body=$('conceptBody'),en=$('englishDefinitionBtn'),ur=$('urduExplanationBtn');
+  en.addEventListener('click',()=>{body.textContent=concept.extract;body.classList.remove('urdu');body.dir='ltr';en.classList.add('active');ur.classList.remove('active')});
+  ur.addEventListener('click',async()=>{en.classList.remove('active');ur.classList.add('active');$('conceptLoading').classList.remove('hidden');ur.disabled=true;try{body.textContent=await translateText(concept.extract,'en','ur');body.classList.add('urdu');body.dir='rtl'}catch(e){toast('Urdu explanation could not load. Check internet.')}finally{$('conceptLoading').classList.add('hidden');ur.disabled=false}});
+}
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copied to clipboard.')}catch{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?'Copied to clipboard.':'Could not copy text.')} }
+$('clearHistoryBtn').addEventListener('click',()=>{setStore(KEYS.history,[]);renderLists();toast('Search history cleared.')});
+function renderLists(){
+  const history=getStore(KEYS.history,[]),favs=getStore(KEYS.favs,[]);
+  $('historyList').innerHTML=history.length?history.map((item,i)=>'<div class="history-item"><div class="history-main" data-history="'+i+'"><strong>'+escapeHtml(item.source)+'</strong><small>'+(item.direction==='en-ur'?'English → Urdu':'Urdu → English')+'</small></div><button class="mini-icon" data-hcopy="'+i+'" title="Copy result">▢</button></div>').join(''):'<div class="empty">Your recent searches will appear here.</div>';
+  $('favList').innerHTML=favs.length?favs.map((item,i)=>'<div class="fav-item"><div class="history-main" data-fav="'+i+'"><strong>'+escapeHtml(item.source)+'</strong><small>'+escapeHtml(item.result)+'</small></div><button class="mini-icon" data-fremove="'+i+'" title="Remove favourite">×</button></div>').join(''):'<div class="empty">Save words you want to remember.</div>';
+  document.querySelectorAll('[data-history]').forEach(el=>el.addEventListener('click',()=>{const item=history[+el.dataset.history];if(item.direction==='ai'){setMode('ai')}else{direction=item.direction;updateDirection();setMode('translate')} $('sourceText').value=item.source;translate()}));
+  document.querySelectorAll('[data-hcopy]').forEach(el=>el.addEventListener('click',()=>copyText(history[+el.dataset.hcopy].result)));
+  document.querySelectorAll('[data-fav]').forEach(el=>el.addEventListener('click',()=>{const item=favs[+el.dataset.fav];if(item.direction==='ai'){setMode('ai')}else{direction=item.direction;updateDirection();setMode('translate')} $('sourceText').value=item.source;translate()}));
+  document.querySelectorAll('[data-fremove]').forEach(el=>el.addEventListener('click',()=>{favs.splice(+el.dataset.fremove,1);setStore(KEYS.favs,favs);renderLists();toast('Favourite removed.')}));
+}
+updateDirection();setMode('ai');updateAiKeyStatus();
+if(localStorage.getItem('esay_theme')==='dark')document.body.classList.add('dark');
+const savedSession=localStorage.getItem(SESSION_KEY);
+if(savedSession==='bkadmin')showApp({name:'BK Bilal (Admin)',username:'bkadmin',role:'admin'});
+else if(savedSession){const u=users().find(x=>x.username===savedSession);if(u)showApp(u);else localStorage.removeItem(SESSION_KEY)}
+if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+
+})();
+</script>
+</body>
+</html>
